@@ -6,3 +6,4 @@ export 'models/resumo_financeiro.dart';
 export 'services/financeiro_service.dart';
 export 'ui/terminal_ui.dart';
 export 'utils/formatadores.dart';
+export 'utils/pdf_exporter.dart';

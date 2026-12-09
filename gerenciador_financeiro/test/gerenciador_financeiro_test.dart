@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:gerenciador_financeiro/gerenciador_financeiro.dart';
 import 'package:test/test.dart';
 
@@ -287,6 +289,33 @@ void main() {
       expect(auditoria[3].acao, AcaoAuditoria.filtrou);
       expect(auditoria[4].acao, AcaoAuditoria.deletou);
       expect(auditoria[5].acao, AcaoAuditoria.deletou);
+    });
+
+    test('deve gerar arquivo PDF valido em Dart puro com multiplas paginas', () {
+      final service = FinanceiroService(iniciais: gerarMovimentacoesFicticias());
+      for (var i = 0; i < 65; i++) {
+        service.cadastrar(
+          descricao: 'Lancamento (teste $i) \\ especial',
+          valor: 10.0 + i,
+          tipo: TipoMovimentacao.despesa,
+          categoria: 'Alimentação',
+        );
+      }
+
+      final bytes = gerarRelatorioPdfBytes(
+        movimentacoes: service.listarTodas(),
+        resumo: service.calcularResumo(),
+        planejamento: service.consultarPlanejamento(),
+        auditoria: service.listarAuditoria(),
+      );
+
+      final conteudo = latin1.decode(bytes);
+      expect(conteudo.startsWith('%PDF-1.4'), isTrue);
+      expect(conteudo, contains('xref'));
+      expect(conteudo, contains('startxref'));
+      expect(conteudo.trim().endsWith('%%EOF'), isTrue);
+      expect(conteudo, contains('Pagina 1 de '));
+      expect(conteudo, contains('Pagina 2 de '));
     });
   });
 }

@@ -84,6 +84,7 @@ void exibirMenu() {
   stdout.writeln(' [6] Auditoria (historico de acoes)');
   stdout.writeln(' [7] Editar movimentacao por ID');
   stdout.writeln(' [8] Limites e metas');
+  stdout.writeln(' [9] Exportar relatorio em PDF');
   stdout.writeln(' [0] Sair');
   stdout.writeln('------------------------------------------------------------');
 }

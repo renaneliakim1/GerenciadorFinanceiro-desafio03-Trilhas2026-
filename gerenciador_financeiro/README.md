@@ -22,6 +22,7 @@ Aplicação de linha de comando (CLI) desenvolvida em **Dart** para controle fin
 * **Edição e remoção por ID:** alteração de movimentações existentes ou exclusão pelo identificador único com atualização imediata dos totais e do saldo.
 * **Auditoria completa do usuário:** histórico cronológico com data e hora de toda atividade no sistema — incluindo início/fim de sessão, criações, edições, exclusões, visualizações (listagem, resumo, planejamento e a própria auditoria), filtros, configurações de limites/metas, alertas e tentativas inválidas.
 * **Limites e metas:** definição de limite geral de gastos, limites por categoria (notificando quando atingidos ou ultrapassados sem impedir novos cadastros) e meta de saldo positivo com acompanhamento de progresso.
+* **Exportação em PDF (Dart puro):** geração de relatório `.pdf` completo (resumo, limites/metas, movimentações por categoria e auditoria) sem dependências externas.
 * **Resumo financeiro assíncrono:** simulação de carregamento com `Future`, `async`, `await` e `Future.delayed`, exibindo total de receitas, total de despesas, saldo disponível (incluindo saldo negativo) e gastos agrupados por categoria em `Map<String, double>`.
 * **Validações e tratamento de erros:** uso de `try/catch` para impedir encerramentos inesperados diante de textos inválidos, valores negativos/zero/`NaN`/`Infinity`, descrições ou categorias vazias, opções de menu inválidas e IDs inexistentes.
 
@@ -49,7 +50,8 @@ gerenciador_financeiro/
 │   ├── ui/
 │   │   └── terminal_ui.dart              # Exibição de menus, tabelas, resumo e leitura de entrada
 │   └── utils/
-│       └── formatadores.dart             # Formatação monetária em reais (R$) e linhas
+│       ├── formatadores.dart             # Formatação monetária em reais (R$) e linhas
+│       └── pdf_exporter.dart             # Gerador de relatório PDF 1.4 em Dart puro
 ├── test/
 │   └── gerenciador_financeiro_test.dart  # Testes unitários das classes e regras financeiras
 ├── analysis_options.yaml

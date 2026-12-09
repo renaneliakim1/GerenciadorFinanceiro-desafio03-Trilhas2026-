@@ -59,6 +59,9 @@ Future<void> main() async {
       case '8':
         _fluxoLimitesEMetas(service);
         pausar();
+      case '9':
+        _fluxoExportarPdf(service);
+        pausar();
       case '0':
         service.registrarAtividade(
           acao: AcaoAuditoria.sistema,
@@ -71,7 +74,7 @@ Future<void> main() async {
           acao: AcaoAuditoria.alerta,
           detalhes: 'Digitou opcao invalida no menu: "$opcao"',
         );
-        stdout.writeln('\nOpcao invalida! Digite um numero de 0 a 8.');
+        stdout.writeln('\nOpcao invalida! Digite um numero de 0 a 9.');
     }
   }
 }
@@ -749,5 +752,66 @@ void _fluxoRemoverPlanejamento(FinanceiroService service) {
         detalhes: 'Digitou opcao invalida ao remover limite/meta: "$opcao"',
       );
       stdout.writeln('\nOpcao invalida.');
+  }
+}
+
+void _fluxoExportarPdf(FinanceiroService service) {
+  stdout.writeln('\n------------------ EXPORTAR RELATORIO PDF ------------------');
+  final agora = DateTime.now();
+  final carimbo =
+      '${agora.year}'
+      '${agora.month.toString().padLeft(2, '0')}'
+      '${agora.day.toString().padLeft(2, '0')}_'
+      '${agora.hour.toString().padLeft(2, '0')}'
+      '${agora.minute.toString().padLeft(2, '0')}'
+      '${agora.second.toString().padLeft(2, '0')}';
+  final nomePadrao = 'relatorio_finandart_$carimbo.pdf';
+
+  final entrada = lerLinha(
+    'Nome do arquivo PDF (ENTER para "$nomePadrao", ou 0 para cancelar): ',
+  );
+  if (entrada == null || entrada == '0') {
+    service.registrarAtividade(
+      acao: AcaoAuditoria.sistema,
+      detalhes: 'Cancelou a exportacao do relatorio em PDF',
+    );
+    stdout.writeln('Exportacao cancelada.');
+    return;
+  }
+
+  var nomeArquivo = entrada.isEmpty ? nomePadrao : entrada;
+  if (!nomeArquivo.toLowerCase().endsWith('.pdf')) {
+    nomeArquivo = '$nomeArquivo.pdf';
+  }
+
+  try {
+    service.registrarAtividade(
+      acao: AcaoAuditoria.sistema,
+      detalhes: 'Exportou relatorio em PDF: $nomeArquivo',
+    );
+
+    final bytes = gerarRelatorioPdfBytes(
+      movimentacoes: service.listarTodas(),
+      resumo: service.calcularResumo(),
+      planejamento: service.consultarPlanejamento(),
+      auditoria: service.listarAuditoria(),
+      geradoEm: agora,
+    );
+
+    final arquivo = File(nomeArquivo);
+    if (!arquivo.parent.existsSync()) {
+      arquivo.parent.createSync(recursive: true);
+    }
+    arquivo.writeAsBytesSync(bytes);
+
+    stdout.writeln('\nRelatorio PDF gerado com sucesso!');
+    stdout.writeln('Arquivo : ${arquivo.absolute.path}');
+    stdout.writeln('Tamanho : ${bytes.length} bytes');
+  } on FileSystemException catch (e) {
+    service.registrarAtividade(
+      acao: AcaoAuditoria.alerta,
+      detalhes: 'Falha ao salvar PDF "$nomeArquivo": ${e.message}',
+    );
+    stdout.writeln('\nErro ao salvar arquivo PDF: ${e.message}');
   }
 }
