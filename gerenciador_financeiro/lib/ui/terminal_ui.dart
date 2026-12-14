@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import '../data/dados_ficticios.dart';
+import '../data/categorias.dart';
 import '../models/movimentacao.dart';
 import '../models/planejamento_financeiro.dart';
 import '../models/registro_auditoria.dart';

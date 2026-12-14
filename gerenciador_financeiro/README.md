@@ -39,7 +39,7 @@ gerenciador_financeiro/
 ├── lib/
 │   ├── gerenciador_financeiro.dart       # Exportação central dos módulos da biblioteca
 │   ├── data/
-│   │   └── dados_ficticios.dart          # Categorias sugeridas e registros fictícios para testes
+│   │   └── categorias.dart               # Categorias sugeridas para receitas e despesas
 │   ├── models/
 │   │   ├── movimentacao.dart             # Enum TipoMovimentacao e classe Movimentacao
 │   │   ├── planejamento_financeiro.dart  # Classes AlertaLimite e StatusPlanejamento

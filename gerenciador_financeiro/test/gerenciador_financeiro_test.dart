@@ -3,6 +3,53 @@ import 'dart:convert';
 import 'package:gerenciador_financeiro/gerenciador_financeiro.dart';
 import 'package:test/test.dart';
 
+List<Movimentacao> _criarMovimentacoesTeste() {
+  return const [
+    Movimentacao(
+      id: 1,
+      descricao: 'Salário mensal',
+      valor: 3800.00,
+      tipo: TipoMovimentacao.receita,
+      categoria: 'Salário',
+    ),
+    Movimentacao(
+      id: 2,
+      descricao: 'Projeto freelancer web',
+      valor: 950.00,
+      tipo: TipoMovimentacao.receita,
+      categoria: 'Freelance',
+    ),
+    Movimentacao(
+      id: 3,
+      descricao: 'Supermercado da semana',
+      valor: 420.75,
+      tipo: TipoMovimentacao.despesa,
+      categoria: 'Alimentação',
+    ),
+    Movimentacao(
+      id: 4,
+      descricao: 'Aluguel do apartamento',
+      valor: 1450.00,
+      tipo: TipoMovimentacao.despesa,
+      categoria: 'Moradia',
+    ),
+    Movimentacao(
+      id: 5,
+      descricao: 'Passagem e transporte app',
+      valor: 185.50,
+      tipo: TipoMovimentacao.despesa,
+      categoria: 'Transporte',
+    ),
+    Movimentacao(
+      id: 6,
+      descricao: 'Cinema e lanche',
+      valor: 92.00,
+      tipo: TipoMovimentacao.despesa,
+      categoria: 'Lazer',
+    ),
+  ];
+}
+
 void main() {
   group('Parte 1 - Estrutura e formatacao', () {
     test('Movimentacao deve expor atributos e sinal correto', () {
@@ -33,11 +80,9 @@ void main() {
       expect(formatarMoeda(-92.0), r'-R$ 92,00');
     });
 
-    test('gerarMovimentacoesFicticias deve retornar registros iniciais', () {
-      final lista = gerarMovimentacoesFicticias();
-      expect(lista, isNotEmpty);
-      expect(lista.any((m) => m.tipo == TipoMovimentacao.receita), isTrue);
-      expect(lista.any((m) => m.tipo == TipoMovimentacao.despesa), isTrue);
+    test('categorias sugeridas devem conter opcoes de receita e despesa', () {
+      expect(categoriasReceita, isNotEmpty);
+      expect(categoriasDespesa, isNotEmpty);
     });
   });
 
@@ -99,7 +144,7 @@ void main() {
     });
 
     test('deve filtrar por tipo e categoria sem diferenciar maiusculas', () {
-      final service = FinanceiroService(iniciais: gerarMovimentacoesFicticias());
+      final service = FinanceiroService(iniciais: _criarMovimentacoesTeste());
 
       final receitas = service.filtrarPorTipo(TipoMovimentacao.receita);
       final despesas = service.filtrarPorTipo(TipoMovimentacao.despesa);
@@ -292,7 +337,7 @@ void main() {
     });
 
     test('deve gerar arquivo PDF valido em Dart puro com multiplas paginas', () {
-      final service = FinanceiroService(iniciais: gerarMovimentacoesFicticias());
+      final service = FinanceiroService(iniciais: _criarMovimentacoesTeste());
       for (var i = 0; i < 65; i++) {
         service.cadastrar(
           descricao: 'Lancamento (teste $i) \\ especial',

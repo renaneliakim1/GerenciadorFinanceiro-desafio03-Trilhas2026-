@@ -1,4 +1,4 @@
-export 'data/dados_ficticios.dart';
+export 'data/categorias.dart';
 export 'models/movimentacao.dart';
 export 'models/planejamento_financeiro.dart';
 export 'models/registro_auditoria.dart';
